@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Essenza Dauna | Fine Dining a Km 0</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Header / Navigation -->
+    <header id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo-container">
+                <img src="logo_essenza_dauna_1774348067833.png" alt="Essenza Dauna Logo" class="logo-img">
+                <span class="logo-text">ESSENZA DAUNA</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#format">Il Format</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#territorio">Territorio</a></li>
+                <li><a href="#business">Business Model</a></li>
+            </ul>
+            <a href="prenota.html" class="btn-outline" style="padding: 0.5rem 1.2rem; font-size: 0.8rem;">Prenota un Tavolo</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg" style="background-image: url('hero_dish_1774348328547.png');"></div>
+        <div class="hero-content slide-up">
+            <span class="hero-subtitle">San Severo, Puglia</span>
+            <h1 class="hero-title">Rivoluzionare la <br><span class="text-gold">Tradizione</span></h1>
+            <p class="hero-desc">L'unica esperienza di fine dining in Daunia interamente basata su una filiera rigorosamente controllata a "Chilometro Zero". Dalla terra alla tavola, ogni giorno.</p>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn-primary">Scopri il Menu</a>
+                <a href="#format" class="btn-outline">Il Nostro Manifesto</a>
+            </div>
+            <div class="scroll-indicator mt-5">
+                <div class="mouse"></div>
+                <p>Scorri per scoprire</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Infinite Marquee -->
+    <div class="marquee-section">
+        <div class="marquee-inner">
+            <span>ESSENZA DAUNA</span>
+            <span class="star">✧</span>
+            <span>RIVOLUZIONE A KM ZERO</span>
+            <span class="star">✧</span>
+            <span>ALTA CUCINA DAUNA</span>
+            <span class="star">✧</span>
+            <span>ESSENZA DAUNA</span>
+            <span class="star">✧</span>
+            <span>RIVOLUZIONE A KM ZERO</span>
+            <span class="star">✧</span>
+            <span>ALTA CUCINA DAUNA</span>
+            <span class="star">✧</span>
+        </div>
+    </div>
+
+    <!-- Il Format Section -->
+    <section class="format" id="format">
+        <div class="container reveal">
+            <h2 class="section-title">Il Nostro <span class="text-gold">Format</span> Innovativo</h2>
+            <p class="section-subtitle">A differenza della ristorazione tradizionale, Essenza Dauna ha eliminato gli intermediari. Creiamo un ecosistema sostenibile dove il palato incontra l'etica.</p>
+            
+            <div class="features-grid">
+                <div class="feature-card glass-panel">
+                    <div class="feature-num text-gold">01</div>
+                    <i class="fa-solid fa-leaf feature-icon"></i>
+                    <h3 class="feature-title">Filiera Cortissima</h3>
+                    <p class="feature-desc">Nessuna distribuzione industriale. Raccogliamo e acquistiamo noi stessi dal produttore locale. Massimo 30km dal nostro ristorante per ogni ingrediente.</p>
+                </div>
+                <div class="feature-card glass-panel">
+                    <div class="feature-num text-gold">02</div>
+                    <i class="fa-solid fa-sync feature-icon"></i>
+                    <h3 class="feature-title">Menu Dinamico Stagionale</h3>
+                    <p class="feature-desc">A differenza dei format tradizionali con menu statici, i nostri piatti cambiano settimanalmente in base al raccolto reale dei nostri 12 contadini di fiducia.</p>
+                </div>
+                <div class="feature-card glass-panel">
+                    <div class="feature-num text-gold">03</div>
+                    <i class="fa-solid fa-coins feature-icon"></i>
+                    <h3 class="feature-title">Economia Circolare</h3>
+                    <p class="feature-desc">Reinvestiamo il 15% degli utili nell'acquisto anticipato di sementi antiche per i nostri agricoltori. Sosteniamo direttamente l'economia reale del territorio foggiano.</p>
+                </div>
+            </div>
+
+            <table class="comparison-table mt-5 reveal" style="margin-top: 5rem;">
+                <thead>
+                    <tr>
+                        <th>Aspetto</th>
+                        <th>Ristorante Tradizionale</th>
+                        <th>Essenza Dauna (Km0)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Approvvigionamento</td>
+                        <td>Distributori GDO, Cash&Carry, Importazione</td>
+                        <td>Ritiro diretto bi-giornaliero dai campi, 100% fresco</td>
+                    </tr>
+                    <tr>
+                        <td>Progettazione Menu</td>
+                        <td>Standardizzato, basato sui trend e margini GDO</td>
+                        <td>Creativo, guidato esclusivamente dalla disponibilità della terra</td>
+                    </tr>
+                    <tr>
+                        <td>Freschezza</td>
+                        <td>Spesso compromessa dai lunghi trasporti e stoccaggio</td>
+                        <td>Massimo 24 ore dal campo al piatto</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Philosophy Section -->
+    <section class="philosophy" id="filosofia">
+        <div class="container reveal">
+            <div class="philosophy-grid">
+                <div class="philosophy-text">
+                    <h2 class="section-title text-left" style="text-align: left;">Radici, <span class="text-gold">Rispetto</span> e Creatività</h2>
+                    <p class="mt-4 mb-4" style="color: var(--color-text-secondary); font-size: 1.1rem; line-height: 1.8;">Non siamo semplicemente un ristorante, siamo un portavoce della terra dauna. La nostra missione è restituire dignità e valore al lavoro dei nostri agricoltori, creando un ecosistema magico in cui ogni ingrediente ha un nome e una storia.</p>
+                    <blockquote class="chef-quote">
+                        "L'eccellenza non si inventa, si raccoglie. Noi aggiungiamo solo il fuoco, il tempo e la tecnica."
+                        <span class="chef-name">- L'Executive Chef</span>
+                    </blockquote>
+                </div>
+                <div class="philosophy-images">
+                    <img src="chef_plating.png" alt="Chef al Lavoro" class="img-glow float-anim float-1">
+                    <img src="restaurant_interior.png" alt="Interno Ristorante" class="img-glow float-anim float-2">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu-section" id="menu">
+        <div class="container reveal">
+            <h2 class="section-title">Il Menu del <span class="text-gold">Raccolto</span></h2>
+            <p class="section-subtitle">Un viaggio sensoriale attraverso le materie prime dell'Alto Tavoliere.</p>
+            
+            <div class="menu-filters">
+                <button class="filter-btn active" data-filter="all">Tutti</button>
+                <button class="filter-btn" data-filter="terra">La Terra</button>
+                <button class="filter-btn" data-filter="pascolo">Il Pascolo</button>
+                <button class="filter-btn" data-filter="mare">La Laguna (Lesina)</button>
+            </div>
+
+            <div class="menu-grid" id="menu-container">
+                <!-- Terra -->
+                <div class="menu-item glass-panel" data-category="terra">
+                    <img src="menu_dish_1_orecchiette_1774349563763.png" alt="Orecchiette di Grano Arso" class="menu-item-img">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-title">Orecchiette di Grano Arso</h3>
+                        <span class="menu-item-price">€18</span>
+                    </div>
+                    <p class="menu-item-desc">Pomodorino fiaschetto confit, crema di datterino giallo, stracciatella di bufala foggiana e polvere di olive celline.</p>
+                    <span class="menu-item-km"><i class="fa-solid fa-location-dot"></i> Km: 12 (Lucera)</span>
+                </div>
+                <div class="menu-item glass-panel" data-category="terra">
+                    <img src="menu_dish_2_melanzana_1774349618141.png" alt="Assoluto di Melanzana" class="menu-item-img">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-title">Assoluto di Melanzana</h3>
+                        <span class="menu-item-price">€16</span>
+                    </div>
+                    <p class="menu-item-desc">Melanzana violetta bruciata, spuma di pecorino dauno, pomodoro candito, basilico fritto e composta di cipolla rossa.</p>
+                    <span class="menu-item-km"><i class="fa-solid fa-location-dot"></i> Km: 5 (San Severo)</span>
+                </div>
+                <!-- Pascolo -->
+                <div class="menu-item glass-panel" data-category="pascolo">
+                    <img src="menu_dish_3_bombette_1774349632524.png" alt="Bombette 2.0" class="menu-item-img">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-title">Bombette 2.0</h3>
+                        <span class="menu-item-price">€24</span>
+                    </div>
+                    <p class="menu-item-desc">Capocollo di maialino nero allevato allo stato brado, cuore di caciocavallo podolico DOP pungente, jus di cottura al Nero di Troia.</p>
+                    <span class="menu-item-km"><i class="fa-solid fa-location-dot"></i> Km: 28 (Gargano)</span>
+                </div>
+                <div class="menu-item glass-panel" data-category="pascolo">
+                    <img src="hero_dish_1774348328547.png" alt="Agnello in due cotture" class="menu-item-img">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-title">Agnello in due cotture</h3>
+                        <span class="menu-item-price">€28</span>
+                    </div>
+                    <p class="menu-item-desc">Carrè d'agnello dei monti Dauni scottato, spalla brasata a bassa temperatura, crema di patate affumicate al fieno e asparagi.</p>
+                    <span class="menu-item-km"><i class="fa-solid fa-location-dot"></i> Km: 25 (Appennino Dauno)</span>
+                </div>
+                <!-- Mare -->
+                <div class="menu-item glass-panel" data-category="mare">
+                    <img src="farm_ingredients_1774348372402.png" alt="Anguilla Laccata" class="menu-item-img">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-title">Anguilla Laccata</h3>
+                        <span class="menu-item-price">€26</span>
+                    </div>
+                    <p class="menu-item-desc">Anguilla della laguna di Lesina arrostita su brace di ulivo, laccatura agli agrumi del Gargano e puntarelle croccanti.</p>
+                    <span class="menu-item-km"><i class="fa-solid fa-location-dot"></i> Km: 30 (Lesina)</span>
+                </div>
+                <div class="menu-item glass-panel" data-category="mare">
+                    <img src="hero_dish_1774348328547.png" alt="Cavatelli ai Frutti di Laguna" class="menu-item-img">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-title">Cavatelli ai Frutti di Laguna</h3>
+                        <span class="menu-item-price">€22</span>
+                    </div>
+                    <p class="menu-item-desc">Pasta fresca trafilata in casa, salicornia, gamberi bianchi, emulsione di ricci e polvere di capperi.</p>
+                    <span class="menu-item-km"><i class="fa-solid fa-location-dot"></i> Km: 28 (Lesina/Varano)</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section" id="territorio">
+        <div class="container reveal">
+            <h2 class="section-title">Esplora le <span class="text-gold">Radici</span></h2>
+            <p class="section-subtitle">Il nostro territorio è la nostra mappa del tesoro. Clicca sui marker per scoprire da dove proviene la freschezza dei nostri piatti.</p>
+            
+            <div class="map-card glass-panel">
+                <div id="map"></div>
+                
+                <div class="mt-4" style="margin-top:2rem; display: flex; gap: 2rem; align-items:center;">
+                    <img src="farm_ingredients_1774348372402.png" alt="Ingredienti" style="width: 200px; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+                    <div>
+                        <h3 style="font-family: var(--font-serif); font-size: 1.5rem; color: var(--color-accent-gold); margin-bottom: 0.5rem;">Crediamo nella Trasparenza</h3>
+                        <p style="color: var(--color-text-secondary); max-width: 500px;">La fiducia si costruisce conoscendo chi coltiva ciò che mangi. Con il nostro progetto, la filiera non è un concetto astratto: è una mappa reale di contadini, pescatori e casari.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Section -->
+    <section class="business-model" id="business">
+        <div class="container reveal">
+            <div class="text-center mb-2">
+                <h2 class="section-title"><span class="text-gold">Insight</span> & Business Plan</h2>
+                <p class="section-subtitle">Come siamo riusciti a creare un modello scalabile pur rimanendo visceralmente legati alla filiera iper-locale, abbattendo i costi occulti.</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-value">€150k</div>
+                    <div class="stat-label">Budget Iniziale</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">12</div>
+                    <div class="stat-label">Micro-Fornitori Esclusivi</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value"><30</div>
+                    <div class="stat-label">Km Massimi (Raggio)</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">€350k</div>
+                    <div class="stat-label">Ricavi Previsti (Anno 1)</div>
+                </div>
+            </div>
+
+            <div class="accordion">
+                <!-- Breakdown Budget -->
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        I. Breakdown del Budget (150.000€)
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <p style="margin-top: 1rem; margin-bottom: 1rem;">Per avviare un concept di questo livello, l'allocazione del capitale è ottimizzata per garantire eccellenza nel prodotto e nell'esperienza cliente.</p>
+                        <ul style="list-style-position: inside; margin-bottom: 1rem;">
+                            <li><strong>€ 60.000 (40%)</strong>: Ristrutturazione locale a San Severo, design interni e arredi premium.</li>
+                            <li><strong>€ 40.000 (26%)</strong>: Attrezzature cucina professionale (tecnologia per lavorazioni delicate: roner, abbattitori rapidi, forni a vapore).</li>
+                            <li><strong>€ 20.000 (13%)</strong>: Marketing pre-launch e branding.</li>
+                            <li><strong>€ 30.000 (20%)</strong>: Capitale circolante e buffer per i primi 6 mesi di operatività.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Logistica e Approvvigionamento -->
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        II. Logistica Base (Vantaggio Km 0)
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <p style="margin-top: 1rem; margin-bottom: 1rem;">Lavorare a chilometro zero nel Tavoliere delle Puglie trasforma la logistica da centro di costo a vantaggio competitivo.</p>
+                        <ul style="list-style-position: inside; margin-bottom: 1rem;">
+                            <li><strong>Canale Diretto:</strong> Nessun intermediario o distributore all'ingrosso. Un mezzo refrigerato di proprietà effettua un "giro" di raccolta giornaliero alle ore 06:00.</li>
+                            <li><strong>Route Ottimizzata:</strong> Raggio concentrato. L'ortofrutta arriva da Torremaggiore e Lucera, le carni dai Monti Dauni, i rari prodotti ittici da Lesina. Tutto è a meno di 40 minuti dal ristorante.</li>
+                            <li><strong>Zero Sprechi (Scarti < 2%):</strong> Il menu si adegua a ciò che la terra offre. Le verdure non perfettamente estetiche (scartate dalla GDO) vengono trasformate in creme, jus e polveri disidratate gourmet.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Modello di Ricavo -->
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        III. Vantaggi Economici Generati
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <p style="margin-top: 1rem; margin-bottom: 1rem;">La disintermediazione ci permette di proporre alta cucina a prezzi accessibili, garantendo margini sani.</p>
+                        <p style="margin-bottom: 1rem;">Mentre un ristorante tradizionale sconta il ricarico del trasportatore, del grossista e del brand, <strong>Essenza Dauna</strong> acquista materia prima eccelsa al prezzo di fattoria (spesso inferiore del 30% rispetto all'ingrosso cittadino) e ne triplica il valore grazie alla maestria in cucina.</p>
+                        <p>Inoltre, costruendo una narrazione forte intorno al produttore, creiamo una <i>Brand Loyalty</i> con il cliente finale che abbraccia la nostra etica, garantendoci tavoli costantemente pieni su prenotazione.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <a href="#" class="logo-container" style="margin-bottom: 1rem;">
+                    <span class="logo-text" style="font-size: 1.2rem;">ESSENZA DAUNA</span>
+                </a>
+                <p>La rivoluzione etica dell'alta cucina nel cuore del Tavoliere. Il lusso di mangiare il proprio territorio.</p>
+            </div>
+            <div class="footer-col">
+                <h4 class="text-gold">Indirizzo</h4>
+                <p>Centro Storico, San Severo (FG)<br>Puglia, Italia</p>
+                <p>info@essenzadauna.it<br>+39 0882 123456</p>
+            </div>
+            <div class="footer-col">
+                <h4 class="text-gold">Orari</h4>
+                <p>Mar - Sab: 19:30 - 23:30<br>Dom: 12:30 - 15:30</p>
+                <p>Lunedì: Chiuso (Giornata di Esplorazione Territoriale)</p>
+            </div>
+            <div class="footer-col" style="display:flex; gap:1rem; align-items:flex-start; margin-top:2.5rem; font-size:1.5rem; color: var(--color-accent-gold);">
+                <i class="fa-brands fa-instagram" style="cursor:pointer;"></i>
+                <i class="fa-brands fa-facebook-f" style="cursor:pointer;"></i>
+                <i class="fa-brands fa-tripadvisor" style="cursor:pointer;"></i>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Essenza Dauna - Format Ristorativo Concept. Tutti i diritti riservati.</p>
+        </div>
+    </footer>
+
+    <!-- GSAP for Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    
+    <!-- App Script -->
+    <script src="script.js"></script>
+</body>
+</html>

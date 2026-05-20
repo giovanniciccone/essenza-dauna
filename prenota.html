@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prenota un Tavolo | Essenza Dauna</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Flatpickr (Calendario Personale) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/dark.css">
+    
+    <!-- Choices.js (Select Personalizzate) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css" />
+</head>
+<body style="background: linear-gradient(rgba(10,10,10,0.8), rgba(10,10,10,0.9)), url('assets/img/hero_dish_1774348328547.png') center/cover fixed;">
+
+    <header id="navbar" style="background: rgba(5,5,5,0.9);">
+        <div class="nav-container">
+            <a href="index.html" class="logo-container">
+                <img src="logo_essenza_dauna_1774348067833.png" alt="Essenza Dauna Logo" class="logo-img">
+                <span class="logo-text">ESSENZA DAUNA</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html#format">Il Format</a></li>
+                <li><a href="index.html#menu">Menu</a></li>
+                <li><a href="index.html#territorio">Territorio</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div style="min-height: 120px;"></div>
+
+    <section class="reservation-section" style="padding: 2rem; display: flex; justify-content: center; align-items: center; min-height: 80vh;">
+        <div class="glass-panel reservation-card slide-up" style="max-width: 700px; width: 100%; border-top: 4px solid var(--color-accent-gold);">
+            <div class="text-center mb-2">
+                <h2 style="font-family: var(--font-serif); font-size: 2.5rem; color: var(--color-text-primary);">Riserva il tuo <span class="text-gold">Viaggio</span></h2>
+                <p style="color: var(--color-text-secondary); margin-top: 0.5rem;">Seleziona la data: i giorni in <span style="color:#ff6b6b">rosso</span> indicano il tutto esaurito.</p>
+            </div>
+
+            <form action="#" method="POST" class="reservation-form custom-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name"><i class="fa-regular fa-user"></i> Nome e Cognome</label>
+                        <input type="text" id="name" name="name" required placeholder="Inserisci il tuo nome">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone"><i class="fa-solid fa-phone"></i> Contatto Telefonico</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="+39">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="date"><i class="fa-regular fa-calendar"></i> Data della Cena</label>
+                        <input type="text" id="date" name="date" required placeholder="Scegli dal calendario...">
+                    </div>
+                    <div class="form-group">
+                        <label for="time"><i class="fa-regular fa-clock"></i> Orario</label>
+                        <select id="time" name="time" required>
+                            <option value="">Scegli l'orario</option>
+                            <option value="19:30">19:30 - Primo Turno</option>
+                            <option value="20:00">20:00 - Primo Turno</option>
+                            <option value="20:30">20:30 - Secondo Turno</option>
+                            <option value="21:00">21:00 - Secondo Turno</option>
+                            <option value="21:30">21:30 - Turno Finale</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="guests"><i class="fa-solid fa-user-group"></i> Ospiti</label>
+                        <select id="guests" name="guests" required>
+                            <option value="">Quante persone?</option>
+                            <option value="1">1 Persona (Degustazione Singola)</option>
+                            <option value="2">2 Persone (Tavolo Intimo)</option>
+                            <option value="3">3 Persone</option>
+                            <option value="4">4 Persone</option>
+                            <option value="5">5 Persone</option>
+                            <option value="6">6 Persone</option>
+                            <option value="large">Gruppo numeroso (+6)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="menu_type"><i class="fa-solid fa-utensils"></i> Menu Desiderato</label>
+                        <select id="menu_type" name="menu_type">
+                            <option value="">Sceglierò al tavolo</option>
+                            <option value="terra">Ramo "La Terra" (Vegetariano)</option>
+                            <option value="pascolo">Ramo "Il Pascolo" (Carni km0)</option>
+                            <option value="mare">Ramo "La Laguna" (Mare)</option>
+                            <option value="mix">Percorso "Essenza Completa"</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="notes"><i class="fa-regular fa-comment"></i> Richieste Speciali</label>
+                    <textarea id="notes" name="notes" rows="3" placeholder="Intolleranze, anniversari, richieste di tavoli intimi..."></textarea>
+                </div>
+
+                <button type="button" class="btn-primary" style="width: 100%; border-radius: 8px; font-size: 1.1rem; margin-top: 1rem; position: relative; overflow: hidden; transition: all 0.5s;" onclick="submitReservation(this)">
+                    <span id="btn-text">Conferma Prenotazione Esclusiva</span>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="margin-top: auto;">
+        <div class="footer-content text-center" style="justify-content: center; flex-direction: column; align-items: center;">
+            <p style="margin-top: 1rem; color: #666;">&copy; 2026 Essenza Dauna - Tutti i diritti riservati.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://npmcdn.com/flatpickr/dist/l10n/it.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 1. Calendario Flatpickr Personalizzato
+            const today = new Date();
+            const tomorrow = new Date(); tomorrow.setDate(today.getDate() + 1);
+            const nextWeek = new Date(); nextWeek.setDate(today.getDate() + 5);
+
+            flatpickr("#date", {
+                locale: "it",
+                minDate: "today",
+                dateFormat: "d F Y",
+                disable: [
+                    function(date) {
+                        return (date.getDay() === 1); // Disabilita i lunedì (Chiusura)
+                    },
+                    tomorrow, // Giorno sold-out di esempio
+                    nextWeek  // Altro giorno simulato sold-out
+                ],
+                onDayCreate: function(dObj, dStr, fp, dayElem) {
+                    if (dayElem.classList.contains('flatpickr-disabled')) {
+                        const cellDate = dayElem.dateObj;
+                        if(cellDate && cellDate.getDay() !== 1) { 
+                            dayElem.classList.add('sold-out-day');
+                        }
+                    }
+                }
+            });
+
+            // 2. Select Personalizzate con Choices.js (Theming super elegante)
+            const choicesOptions = {
+                searchEnabled: false,
+                itemSelectText: '',
+                classNames: {
+                    containerOuter: 'choices custom-choices',
+                }
+            };
+            
+            new Choices('#time', choicesOptions);
+            new Choices('#guests', choicesOptions);
+            new Choices('#menu_type', choicesOptions);
+        });
+
+        // 3. Fake API Submission Animata
+        function submitReservation(btn) {
+            const btnText = document.getElementById('btn-text');
+            btnText.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Riservando il tavolo...';
+            btn.style.opacity = "0.8";
+            btn.style.pointerEvents = "none";
+            
+            setTimeout(() => {
+                btnText.innerHTML = '<i class="fa-solid fa-check"></i> Esperienza Prenotata con Successo!';
+                btn.style.background = "var(--color-accent-green)";
+                btn.style.color = "white";
+                btn.style.opacity = "1";
+                btn.style.transform = "scale(1.02)";
+                btn.style.boxShadow = "0 0 20px rgba(58, 77, 57, 0.8)";
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
